@@ -6,7 +6,7 @@ Plataforma propia de analítica web (self-hosted) para trackear todas las apps d
 
 ## Qué resuelve
 
-Iván mantiene varias apps propias (RutinIA, JuntaDigital, SalónApp, Davielle, etc.) y necesitaba saber qué pasa en cada una sin instalar un SDK de analítica distinto por proyecto ni ceder los datos a un tercero. iasmPulse es un único script de tracking (`track.js`, sin dependencias) que se pega en cualquier sitio y alimenta un panel centralizado con métricas en tiempo real, comportamiento del usuario y salud técnica de cada app.
+Mantengo varias apps propias (RutinIA, JuntaDigital, SalónApp, Davielle, etc.) y necesitaba saber qué pasa en cada una sin instalar un SDK de analítica distinto por proyecto ni ceder los datos a un tercero. iasmPulse es un único script de tracking (`track.js`, sin dependencias) que se pega en cualquier sitio y alimenta un panel centralizado con métricas en tiempo real, comportamiento del usuario y salud técnica de cada app.
 
 ## Features
 
@@ -20,7 +20,7 @@ Iván mantiene varias apps propias (RutinIA, JuntaDigital, SalónApp, Davielle, 
 - **Detección automática de 404** y de clicks en enlaces salientes (WhatsApp/Instagram).
 - **Monitor de disponibilidad (uptime)**: chequeo periódico de estado y latencia por sitio, con validación anti-SSRF y sanitización de la respuesta antes de mostrarla.
 - **Core Web Vitals** (LCP, CLS, TTFB) con semáforos de Google.
-- **Auth de un solo usuario** (NextAuth v5 + credenciales) — no es multi-tenant, es el panel privado de Iván.
+- **Auth de un solo usuario** (NextAuth v5 + credenciales) — no es multi-tenant, es mi panel privado, por eso no hay demo pública.
 
 ## Stack
 
@@ -54,7 +54,7 @@ model ClickEvent  { id, siteId, url, x, y, viewportWidth, viewportHeight, timest
 ## Instalar el script de tracking en un sitio
 
 ```html
-<script src="https://pulse.iasmtech.com/track.js" data-site="dominio-del-sitio"></script>
+<script src="https://iasm-pulse.vercel.app/track.js" data-site="dominio-del-sitio"></script>
 ```
 
 `data-site` debe coincidir exactamente con el `domain` con el que se registró el `Site` en iasmPulse.
@@ -92,7 +92,7 @@ npm run dev
 1. Importar el repo en Vercel apuntando a la rama `main`.
 2. Configurar las variables de entorno del proyecto (valores reales, sin escapar `$`).
 3. Build command y output por defecto — no requieren configuración especial.
-4. Dominio propio (`pulse.iasmtech.com`) desde la pestaña Domains.
+4. Opcional: dominio propio desde la pestaña Domains.
 5. Antes del primer deploy en un ambiente nuevo: `npx prisma migrate deploy` contra la misma base de Neon.
 
 ## Autor
